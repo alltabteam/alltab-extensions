@@ -117,18 +117,28 @@
     background:var(--md-primary-container);color:var(--md-on-primary-container);white-space:nowrap}
   .card p{margin:0;color:var(--md-on-surface-variant);font-size:15px;line-height:22px}
   .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-  .band{background:var(--md-inverse);color:var(--md-surface);border-radius:28px;padding:48px 32px;text-align:center;margin:16px 0 64px}
+  .band{background:var(--md-primary-container);color:var(--md-on-primary-container);border-radius:28px;padding:48px 32px;text-align:center;margin:16px 0 64px}
+  .band .btn-inverse{background:var(--md-on-primary-container);color:var(--md-primary-container)!important}
+  .band .btn-outlined{border-color:currentColor;color:inherit}
+  .band .btn-outlined:hover{opacity:.85;background:transparent}
   .band img{width:72px;height:72px;border-radius:18px}
   .band h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:16px 0 10px;font-weight:500}
   .band p{margin:0 auto;max-width:36em;opacity:.82}
   .band .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-  .band .btn-outlined{border-color:var(--md-outline-variant);color:var(--md-surface)}
+
   footer{border-top:1px solid var(--md-outline-variant);padding:40px 0 48px}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
   footer a{color:var(--md-on-surface-variant);text-decoration:none;display:block;padding:4px 0;font-size:14px}
   footer a:hover{color:var(--md-primary)}
   footer h4{margin:0 0 10px;font-size:14px;font-weight:500}
   .fine{color:var(--md-on-surface-variant);font-size:13px;margin-top:28px}
+  .zoomable{cursor:zoom-in}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(8,10,14,.88);display:none;align-items:center;justify-content:center;padding:24px}
+  .lb.open{display:flex}
+  .lb img{max-width:94vw;max-height:88vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+  .lb .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb .lb-close:hover{background:rgba(255,255,255,.25)}
   @media (max-width:960px){
     .hero{grid-template-columns:1fr;padding-top:40px}
     .grid{grid-template-columns:repeat(2,1fr)}
@@ -167,7 +177,7 @@
         <div class="stat"><b>14</b><span>languages in Pix2Char alone</span></div>
       </div>
     </div>
-    <img class="mosaic" src="assets/mosaic.jpg" alt="Screenshots of the six AllTab Labs Chrome extensions" width="1200" height="510">
+    <img class="mosaic zoomable" src="assets/mosaic.jpg" data-full="assets/mosaic.jpg" alt="Screenshots of the six AllTab Labs Chrome extensions. Click to enlarge." title="Click to enlarge" width="1200" height="510">
   </section>
 
   <section id="extensions" aria-label="All extensions">
@@ -183,7 +193,7 @@
 
     <div class="grid" id="card-grid">
       <article class="card" data-cat="create">
-        <img class="shot" src="assets/pix2char.jpg" alt="Pix2Char editor turning an image into ASCII art" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/pix2char.jpg" data-full="https://alltabteam.github.io/pix2char/assets/01-editor.png" title="Click to enlarge" alt="Pix2Char editor turning an image into ASCII art" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-pix2char.png" alt="" width="44" height="44">
@@ -199,7 +209,7 @@
       </article>
 
       <article class="card" data-cat="money">
-        <img class="shot" src="assets/cryptotracker.jpg" alt="CryptoTracker dashboard with Solana balance and transactions" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/cryptotracker.jpg" data-full="https://alltabteam.github.io/cryptotracker/assets/01-dashboard-en.png" title="Click to enlarge" alt="CryptoTracker dashboard with Solana balance and transactions" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-cryptotracker.png" alt="" width="44" height="44">
@@ -215,7 +225,7 @@
       </article>
 
       <article class="card" data-cat="organize">
-        <img class="shot" src="assets/myfavmanager.jpg" alt="MyFavManager bookmark folders and search" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/myfavmanager.jpg" data-full="https://alltabteam.github.io/myfavmanager/assets/02-cleanup.png" title="Click to enlarge" alt="MyFavManager bookmark folders and search" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-myfavmanager.png" alt="" width="44" height="44">
@@ -231,7 +241,7 @@
       </article>
 
       <article class="card" data-cat="media">
-        <img class="shot" src="assets/mymultimediaarchive.jpg" alt="MyMultimediaArchive collections of saved images and videos" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/mymultimediaarchive.jpg" data-full="https://alltabteam.github.io/mymultimediaarchive/assets/02-items.png" title="Click to enlarge" alt="MyMultimediaArchive collections of saved images and videos" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-mymultimediaarchive.png" alt="" width="44" height="44">
@@ -247,7 +257,7 @@
       </article>
 
       <article class="card" data-cat="organize">
-        <img class="shot" src="assets/myorganizer.jpg" alt="MyOrganizer collection of games, films and books with real covers" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/myorganizer.jpg" data-full="https://alltabteam.github.io/myorganizer/assets/01-dashboard.png" title="Click to enlarge" alt="MyOrganizer collection of games, films and books with real covers" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-myorganizer.png" alt="" width="44" height="44">
@@ -263,7 +273,7 @@
       </article>
 
       <article class="card" data-cat="appearance">
-        <img class="shot" src="assets/webcolorchanger.jpg" alt="WebColorChanger night mode on a website" width="640" height="400" loading="lazy">
+        <img class="shot zoomable" src="assets/webcolorchanger.jpg" data-full="https://alltabteam.github.io/webcolorchanger/assets/02-night-mode.png" title="Click to enlarge" alt="WebColorChanger night mode on a website" width="640" height="400" loading="lazy">
         <div class="card-body">
           <div class="card-head">
             <img class="ic" src="assets/icon-webcolorchanger.png" alt="" width="44" height="44">
@@ -337,6 +347,38 @@
         card.hidden = !(f === 'all' || card.dataset.cat === f);
       });
     });
+  });
+
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-label', 'Enlarged screenshot');
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  const lbClose = lb.querySelector('.lb-close');
+  let lastFocus = null;
+  function openLb(src, alt){
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+    lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lbImg.src = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+  document.querySelectorAll('.zoomable').forEach(img => {
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt || 'Screenshot') + ' Click to enlarge.');
+    img.addEventListener('click', () => openLb(img.dataset.full || img.src, img.alt));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img.dataset.full || img.src, img.alt); } });
   });
 </script>
 </body>
