@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('alltab-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <title>AllTab Labs: Chrome Extensions</title>
 <meta name="description" content="Six free Chrome extensions from AllTab Labs: ASCII art, crypto, bookmarks, media archive, collections and per-site colors. Private and local.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F9FE">
@@ -61,6 +62,31 @@
       --md-inverse:#E7EAF2;
     }
   }
+  :root{color-scheme:light}
+  @media (prefers-color-scheme: dark){ :root{color-scheme:dark} }
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --md-primary:#0B57D0; --md-on-primary:#FFFFFF;
+    --md-primary-container:#D3E3FD; --md-on-primary-container:#041E49;
+    --md-surface:#F8F9FE; --md-surface-container:#EFF1F9; --md-surface-container-high:#E4E7F2;
+    --md-on-surface:#16181D; --md-on-surface-variant:#4A4E58;
+    --md-outline:#767B86; --md-outline-variant:#C3C7D2;
+    --md-inverse:#1B1E24;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --md-primary:#A8C7FA; --md-on-primary:#0A305F;
+    --md-primary-container:#004A77; --md-on-primary-container:#D3E3FD;
+    --md-surface:#111318; --md-surface-container:#1B1E24; --md-surface-container-high:#262A31;
+    --md-on-surface:#E3E6EE; --md-on-surface-variant:#B4B9C4;
+    --md-outline:#8D929E; --md-outline-variant:#3E434E;
+    --md-inverse:#E7EAF2;
+  }
+  .theme-btn{width:40px;height:40px;border-radius:9999px;border:1px solid var(--md-outline-variant);
+    background:transparent;color:var(--md-on-surface-variant);display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;margin-left:4px;flex:0 0 auto}
+  .theme-btn:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .theme-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
@@ -159,6 +185,10 @@
       <a href="#extensions">Extensions</a>
       <a href="https://alltab.pages.dev/">AllTab</a>
       <a href="https://alltabteam.github.io/extensions-privacy/">Privacy</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch to dark theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
       <a class="btn btn-filled" href="https://alltab.pages.dev/donate.html">Donate</a>
     </nav>
   </div>
@@ -335,6 +365,30 @@
 </footer>
 
 <script>
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const moonIcon = themeBtn.querySelector('.ic-moon');
+  const sunIcon = themeBtn.querySelector('.ic-sun');
+  function effectiveTheme(){
+    if (rootEl.dataset.theme) return rootEl.dataset.theme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function paintThemeBtn(){
+    const dark = effectiveTheme() === 'dark';
+    moonIcon.hidden = dark;
+    sunIcon.hidden = !dark;
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  paintThemeBtn();
+  themeBtn.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    rootEl.dataset.theme = next;
+    try { localStorage.setItem('alltab-theme', next); } catch(e) {}
+    paintThemeBtn();
+  });
+  const osTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  if (osTheme.addEventListener) osTheme.addEventListener('change', () => { if (!rootEl.dataset.theme) paintThemeBtn(); });
+
   document.getElementById('year').textContent = new Date().getFullYear();
   const chips = [...document.querySelectorAll('.chip')];
   const cards = [...document.querySelectorAll('.card')];
