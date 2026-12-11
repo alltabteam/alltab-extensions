@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllTab Labs: Chrome Extensions</title>
+<meta name="description" content="Six free Chrome extensions from AllTab Labs: ASCII art, crypto, bookmarks, media archive, collections and per-site colors. Private and local.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F8F9FE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<link rel="canonical" href="https://alltabteam.github.io/alltab-extensions/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AllTab Labs">
+<meta property="og:title" content="AllTab Labs: Chrome Extensions">
+<meta property="og:description" content="Six free Chrome extensions from AllTab Labs: ASCII art, crypto, bookmarks, media archive, collections and per-site colors. Private and local.">
+<meta property="og:url" content="https://alltabteam.github.io/alltab-extensions/">
+<meta property="og:image" content="https://alltabteam.github.io/alltab-extensions/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AllTab Labs extensions for Chrome">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AllTab Labs: Chrome Extensions">
+<meta name="twitter:description" content="Six free Chrome extensions from AllTab Labs: ASCII art, crypto, bookmarks, media archive, collections and per-site colors. Private and local.">
+<meta name="twitter:image" content="https://alltabteam.github.io/alltab-extensions/assets/og-image.png">
+<meta name="twitter:image:alt" content="AllTab Labs extensions for Chrome">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "AllTab Labs Chrome extensions",
+  "url": "https://alltabteam.github.io/alltab-extensions/",
+  "itemListElement": [
+    {"@type": "SoftwareApplication", "position": 1, "name": "Pix2Char", "url": "https://alltabteam.github.io/pix2char/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Chrome"},
+    {"@type": "SoftwareApplication", "position": 2, "name": "CryptoTracker", "url": "https://alltabteam.github.io/cryptotracker/", "applicationCategory": "FinanceApplication", "operatingSystem": "Chrome"},
+    {"@type": "SoftwareApplication", "position": 3, "name": "MyFavManager", "url": "https://alltabteam.github.io/myfavmanager/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"},
+    {"@type": "SoftwareApplication", "position": 4, "name": "MyMultimediaArchive", "url": "https://alltabteam.github.io/mymultimediaarchive/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Chrome"},
+    {"@type": "SoftwareApplication", "position": 5, "name": "MyOrganizer Companion", "url": "https://alltabteam.github.io/myorganizer/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Chrome"},
+    {"@type": "SoftwareApplication", "position": 6, "name": "WebColorChanger", "url": "https://alltabteam.github.io/webcolorchanger/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"}
+  ]
+}
+</script>
+<style>
+  :root{
+    --md-primary:#0B57D0; --md-on-primary:#FFFFFF;
+    --md-primary-container:#D3E3FD; --md-on-primary-container:#041E49;
+    --md-surface:#F8F9FE; --md-surface-container:#EFF1F9; --md-surface-container-high:#E4E7F2;
+    --md-on-surface:#16181D; --md-on-surface-variant:#4A4E58;
+    --md-outline:#767B86; --md-outline-variant:#C3C7D2;
+    --md-inverse:#1B1E24;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --md-primary:#A8C7FA; --md-on-primary:#0A305F;
+      --md-primary-container:#004A77; --md-on-primary-container:#D3E3FD;
+      --md-surface:#111318; --md-surface-container:#1B1E24; --md-surface-container-high:#262A31;
+      --md-on-surface:#E3E6EE; --md-on-surface-variant:#B4B9C4;
+      --md-outline:#8D929E; --md-outline-variant:#3E434E;
+      --md-inverse:#E7EAF2;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--md-surface);color:var(--md-on-surface);
+    font-family:Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:24px;letter-spacing:.15px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  a{color:var(--md-primary)}
+  .display{font-size:clamp(40px,5.4vw,64px);line-height:1.08;font-weight:500;letter-spacing:-1px;margin:0}
+  .headline-m{font-size:28px;line-height:36px;font-weight:400;margin:0}
+  .title-m{font-size:16px;line-height:24px;font-weight:500;margin:0}
+  .body-l{font-size:18px;line-height:28px;letter-spacing:.15px}
+  .onvar{color:var(--md-on-surface-variant)}
+  header.topbar{position:sticky;top:0;z-index:10;background:var(--md-surface);border-bottom:1px solid var(--md-outline-variant)}
+  .topbar-in{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
+  .topbar-in img{width:36px;height:36px;border-radius:10px}
+  .topbar nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .topbar nav a{color:var(--md-on-surface-variant);text-decoration:none;padding:8px 14px;border-radius:9999px;font-size:14px;font-weight:500}
+  .topbar nav a:hover{background:var(--md-surface-container-high);color:var(--md-on-surface)}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:14px;
+    padding:0 20px;height:40px;border-radius:9999px;border:1px solid transparent;cursor:pointer}
+  .btn-filled{background:var(--md-primary);color:var(--md-on-primary)!important}
+  .btn-filled:hover{filter:brightness(.92)}
+  .btn-outlined{border-color:var(--md-outline);color:var(--md-primary);background:transparent}
+  .btn-outlined:hover{background:var(--md-surface-container-high)}
+  .btn-inverse{background:var(--md-inverse);color:var(--md-surface)!important}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 0 40px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--md-primary-container);color:var(--md-on-primary-container);
+    border-radius:9999px;padding:6px 14px;font-size:13px;font-weight:500;letter-spacing:.4px;text-transform:uppercase}
+  .hero p{margin:20px 0 0;max-width:34em}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .stat{background:var(--md-surface-container);border-radius:16px;padding:12px 18px;text-align:left}
+  .stat b{display:block;font-size:20px;line-height:24px}
+  .stat span{font-size:13px;color:var(--md-on-surface-variant)}
+  .mosaic{width:100%;height:auto;border-radius:24px;border:1px solid var(--md-outline-variant);
+    box-shadow:0 24px 48px rgba(10,20,40,.18)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
+  .chip{border:1px solid var(--md-outline);background:transparent;color:var(--md-on-surface);
+    border-radius:9999px;padding:0 16px;height:36px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+  .chip:hover{background:var(--md-surface-container-high)}
+  .chip[aria-pressed="true"]{background:var(--md-primary);color:var(--md-on-primary);border-color:transparent}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:16px 0 56px}
+  .card{background:var(--md-surface-container);border:1px solid var(--md-outline-variant);border-radius:24px;overflow:hidden;
+    display:grid;grid-template-rows:auto 1fr;transition:transform .25s ease, box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(10,20,40,.16)}
+  @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} }
+  .card[hidden]{display:none}
+  .card img.shot{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;display:block;background:var(--md-surface-container-high)}
+  .card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-head{display:flex;align-items:center;gap:12px}
+  .card-head img.ic{width:44px;height:44px;border-radius:12px}
+  .card-head h3{font-size:19px;line-height:24px;margin:0;font-weight:500}
+  .tag{margin-left:auto;font-size:12px;font-weight:500;padding:4px 10px;border-radius:9999px;
+    background:var(--md-primary-container);color:var(--md-on-primary-container);white-space:nowrap}
+  .card p{margin:0;color:var(--md-on-surface-variant);font-size:15px;line-height:22px}
+  .card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+  .band{background:var(--md-inverse);color:var(--md-surface);border-radius:28px;padding:48px 32px;text-align:center;margin:16px 0 64px}
+  .band img{width:72px;height:72px;border-radius:18px}
+  .band h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:16px 0 10px;font-weight:500}
+  .band p{margin:0 auto;max-width:36em;opacity:.82}
+  .band .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .band .btn-outlined{border-color:var(--md-outline-variant);color:var(--md-surface)}
+  footer{border-top:1px solid var(--md-outline-variant);padding:40px 0 48px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+  footer a{color:var(--md-on-surface-variant);text-decoration:none;display:block;padding:4px 0;font-size:14px}
+  footer a:hover{color:var(--md-primary)}
+  footer h4{margin:0 0 10px;font-size:14px;font-weight:500}
+  .fine{color:var(--md-on-surface-variant);font-size:13px;margin-top:28px}
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;padding-top:40px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr}
+    .topbar nav a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <img src="assets/icon-alltab.png" alt="AllTab Labs icon">
+    <span class="title-m">AllTab Labs</span>
+    <nav aria-label="Main">
+      <a href="#extensions">Extensions</a>
+      <a href="https://alltab.pages.dev/">AllTab</a>
+      <a href="https://alltabteam.github.io/extensions-privacy/">Privacy</a>
+      <a class="btn btn-filled" href="https://alltab.pages.dev/donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Chrome extensions by AllTab Labs</span>
+      <h1 class="display">Small tools that make Chrome yours.</h1>
+      <p class="body-l onvar">Six free extensions, each built for one job and done well: turn images into text art, track a Solana wallet, tidy bookmarks, archive media, keep a games and books library, and recolor any page. No accounts, no tracking, everything stays in your browser.</p>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>extensions</span></div>
+        <div class="stat"><b>0</b><span>accounts needed</span></div>
+        <div class="stat"><b>0</b><span>trackers</span></div>
+        <div class="stat"><b>14</b><span>languages in Pix2Char alone</span></div>
+      </div>
+    </div>
+    <img class="mosaic" src="assets/mosaic.jpg" alt="Screenshots of the six AllTab Labs Chrome extensions" width="1200" height="510">
+  </section>
+
+  <section id="extensions" aria-label="All extensions">
+    <h2 class="headline-m">Browse the collection</h2>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="create" aria-pressed="false">Create</button>
+      <button type="button" class="chip" data-filter="money" aria-pressed="false">Money</button>
+      <button type="button" class="chip" data-filter="organize" aria-pressed="false">Organize</button>
+      <button type="button" class="chip" data-filter="media" aria-pressed="false">Media</button>
+      <button type="button" class="chip" data-filter="appearance" aria-pressed="false">Appearance</button>
+    </div>
+
+    <div class="grid" id="card-grid">
+      <article class="card" data-cat="create">
+        <img class="shot" src="assets/pix2char.jpg" alt="Pix2Char editor turning an image into ASCII art" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-pix2char.png" alt="" width="44" height="44">
+            <h3>Pix2Char</h3>
+            <span class="tag">Create</span>
+          </div>
+          <p>Drag and drop any image to turn it into ASCII art instantly, with live webcam and video too. Braille output included, fully offline.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/pix2char/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#pix2char">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="money">
+        <img class="shot" src="assets/cryptotracker.jpg" alt="CryptoTracker dashboard with Solana balance and transactions" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-cryptotracker.png" alt="" width="44" height="44">
+            <h3>CryptoTracker</h3>
+            <span class="tag">Money</span>
+          </div>
+          <p>Solana balances, fees and full history, plus Robinhood Chain stocks. Read-only by design: no keys, no signing, no account.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/cryptotracker/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#cryptotracker">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="organize">
+        <img class="shot" src="assets/myfavmanager.jpg" alt="MyFavManager bookmark folders and search" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-myfavmanager.png" alt="" width="44" height="44">
+            <h3>MyFavManager</h3>
+            <span class="tag">Organize</span>
+          </div>
+          <p>A bookmark manager with folders, instant search and one-click cleanup for duplicates and dead links.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/myfavmanager/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#myfavmanager">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="media">
+        <img class="shot" src="assets/mymultimediaarchive.jpg" alt="MyMultimediaArchive collections of saved images and videos" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-mymultimediaarchive.png" alt="" width="44" height="44">
+            <h3>MyMultimediaArchive</h3>
+            <span class="tag">Media</span>
+          </div>
+          <p>Archive the images, GIFs and videos you find into local collections with tags and notes. Hover to preview, one click to save.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/mymultimediaarchive/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#mymultimediaarchive">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="organize">
+        <img class="shot" src="assets/myorganizer.jpg" alt="MyOrganizer collection of games, films and books with real covers" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-myorganizer.png" alt="" width="44" height="44">
+            <h3>MyOrganizer Companion</h3>
+            <span class="tag">Organize</span>
+          </div>
+          <p>Save games, movies and books from TMDB, IMDb, Letterboxd, Steam or Google Books into your own collection, with JSON export.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/myorganizer/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#myorganizer">Privacy</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="appearance">
+        <img class="shot" src="assets/webcolorchanger.jpg" alt="WebColorChanger night mode on a website" width="640" height="400" loading="lazy">
+        <div class="card-body">
+          <div class="card-head">
+            <img class="ic" src="assets/icon-webcolorchanger.png" alt="" width="44" height="44">
+            <h3>WebColorChanger</h3>
+            <span class="tag">Appearance</span>
+          </div>
+          <p>Per-site colors and a proper night mode for any page. Warmth, fonts and contrast, tuned site by site.</p>
+          <div class="card-actions">
+            <a class="btn btn-filled" href="https://alltabteam.github.io/webcolorchanger/">Visit the site</a>
+            <a class="btn btn-outlined" href="https://alltabteam.github.io/extensions-privacy/#webcolorchanger">Privacy</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" aria-label="AllTab">
+    <img src="assets/icon-alltab.png" alt="AllTab icon">
+    <h2>AllTab started it all</h2>
+    <p>The tab manager with sessions, groups and a side panel that keeps a busy browser calm. Every tool on this page comes from the same small team, with the same promise: free, private and local.</p>
+    <div class="row">
+      <a class="btn btn-inverse" href="https://alltab.pages.dev/">Visit AllTab</a>
+      <a class="btn btn-outlined" href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+      <a class="btn btn-outlined" href="https://alltab.pages.dev/donate.html">Donate to AllTab</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>AllTab Labs</h4>
+        <p class="onvar" style="margin:0;font-size:14px;max-width:26em">Free Chrome extensions built by a small independent team. Your data stays in your browser.</p>
+      </div>
+      <div>
+        <h4>Extensions</h4>
+        <a href="https://alltabteam.github.io/pix2char/">Pix2Char</a>
+        <a href="https://alltabteam.github.io/cryptotracker/">CryptoTracker</a>
+        <a href="https://alltabteam.github.io/myfavmanager/">MyFavManager</a>
+        <a href="https://alltabteam.github.io/mymultimediaarchive/">MyMultimediaArchive</a>
+        <a href="https://alltabteam.github.io/myorganizer/">MyOrganizer Companion</a>
+        <a href="https://alltabteam.github.io/webcolorchanger/">WebColorChanger</a>
+      </div>
+      <div>
+        <h4>AllTab</h4>
+        <a href="https://alltab.pages.dev/">AllTab web</a>
+        <a href="https://chromewebstore.google.com/detail/ipgjkljonmehebcgcbinidmlcioabdog">AllTab on the Chrome Web Store</a>
+        <a href="https://alltab.pages.dev/donate.html">Donate</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="https://alltabteam.github.io/extensions-privacy/">Privacy policy</a>
+        <a href="https://alltab.pages.dev/contact">Contact</a>
+      </div>
+    </div>
+    <p class="fine">&copy; <span id="year">2026</span> AllTab Labs. All extensions are free and run entirely in your browser.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const chips = [...document.querySelectorAll('.chip')];
+  const cards = [...document.querySelectorAll('.card')];
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+      chip.setAttribute('aria-pressed', 'true');
+      const f = chip.dataset.filter;
+      cards.forEach(card => {
+        card.hidden = !(f === 'all' || card.dataset.cat === f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
